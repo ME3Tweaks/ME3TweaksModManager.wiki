@@ -45,10 +45,16 @@ modsite = http://example.com
 sourcedirs = DLC_YOUR_NAME_HERE
 destdirs = DLC_YOUR_NAME_HERE
 ```
-Modver should be a decimal number 
-(1.2, 1.33) and the modsite value will be a clickable link in the description panel of the mod, so users can go directly to your mod's page (e.g. nexusmods page). If you don't know the NexusMods URL, you can find the base of it once you start creating your mod page. I have found that using 7zip to compress mods with 384MB dictionary size on the highest compression settings can yield very good compressed sizes. Mod Manager will do all of this for you with the Deploy Mod feature.
+**modver** should be a version number if targeting moddesc 6 or higher (e.g. 1.0.1, 1.2.4.11, 1.2, but not 1). Moddesc versions below 6 should be float point numbers, such as 1.2 or 1.33.
 
-Mod Manager Advanced Moddesc Format
+The **modsite** value will be a clickable link in the description panel of the mod, so users can go directly to your mod's page (e.g. nexusmods page). If you don't know the NexusMods URL, you can find the base url of it once you start creating your mod page.
+
+### Deploying your mod
+You should deploy your mod through M3 by going to the Mod Utils menu and doing Developer options > Deploy Mod. Deploying a mod prepares it for distribution through a highly optimized 7z file that features high compression (so users spend less time downloading, you spend less time uploading) while having very fast parsing support when the file is dropped onto M3.
+
+Manually 7z'ing your mod folder will still allow it to work in M3 but the larger your mod is, the longer it will take to display the import options to the user. This is because M3 appends the moddesc.ini files to the 7z archive without compression in a second pass. This ensures that M3 does not have to decompress anything to read the moddesc for your mod.
+
+# Mod Manager Advanced Moddesc Format
 Headers and Descriptors
 Mod Manager mods are defined by their moddesc.ini files which are located in the mod folder. The folder, mod files and this moddesc.ini file make a Mod Manager Mod. The moddesc.ini format has 2 key terms: Headers and descriptors. Headers are items in brackets like [ModManager] or [CUSTOMDLC]. Under these headers are descriptors, which describe items for the header above it, such as sourcedirs and serverfolder. Descriptors will apply to the most recently listed header in the file. Both of these items are case sensitive.
 
