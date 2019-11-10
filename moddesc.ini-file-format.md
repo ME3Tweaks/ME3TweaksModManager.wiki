@@ -1,14 +1,17 @@
 ME3Tweaks Mod Manager (which will be written as M3 from now on in this document) allows users to organize mods as well as deploy them into the each game of the Mass Effect Trilogy. It is designed to be friendly for users and powerful for developers - as a developer, you do not need to worry about users not installing the binkw32 bypass or manually running AutoTOC - M3 takes care of this all in the background for users. You can focus on developing your mods and my program will take care of the user side of things. The documentation in this article is specific to M3 and should not be applied to Mass Effect 3 Mod Manager, as it does not support moddesc version 6 or higher.
 
+#### How a mod is defined
 M3 mods are defined as folders in a mod user's mod library. In the library there are three folders: ME1, ME2, and ME3. Mods for each respective game go in each of these folders. Inside of these game folders are individual mod folders. In each mod folder, there is a **moddesc.ini file**, along with the modded files and folders that make up the mod. The moddesc.ini file describes the mod and what features of M3 the mod will use for both displaying the mod and its options to the user, as well as how the mod is installed.
 
 ![Mod folder structure](https://i.imgur.com/vAZUjPa.png)
 
+#### Backwards compatibility
 M3 is backwards compatible with Mass Effect 3 Mod Manager mods and it's older versions. This is done through a system call **moddesc version targeting**. At the top of every moddesc.ini file, there is a section header of **[ModManager]**, and underneath is a descriptor named _cmmver_. The value you assign to cmmver will change how M3 handles your mod. I strive to ensure all mods targeting old versions remain functional.
 
 ![cmmver](https://i.imgur.com/nmHxJIs.png)
 
-Targetting different versions indicates which versions of M3 or Mass Effect 3 Mod Manager can use your mod and what features/mod operations you can describe in your moddesc file. For the most part it is best to use the latest version, as the automatic updater in M3 and Mass Effect 3 Manager brings most users to the latest version. If you are making simple mods, sometimes using an older moddesc format is easier. 
+#### What target do I choose?
+Targetting different versions indicates which versions of M3 or Mass Effect 3 Mod Manager can use your mod and what features/mod operations you can describe in your moddesc file. For the most part it is best to use the latest version, as the automatic updater in M3 and Mass Effect 3 Manager brings most users to the latest version. If you are making simple mods, sometimes using an older moddesc format is easier. I describe the features of each version of moddesc.ini below.
 
 As of November 10 2019, if you are making ME3 mods, I suggest not targeting higher than 5.1 as ME3Tweaks Mod Manager is still a work in progress. Once it reaches a stable build I will begin upgrading users to M3, after which you can start using M3 features in Moddesc 6.
 
