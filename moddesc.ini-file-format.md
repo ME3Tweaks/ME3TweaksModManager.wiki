@@ -2,6 +2,7 @@ ME3Tweaks Mod Manager (which will be written as M3 from now on in this document)
 
 M3 mods are defined as folders in a mod user's mod library. In the library there are three folders: ME1, ME2, and ME3. Mods for each respective game go in each of these folders. Inside of these mod folders are individual mod folders. In each mod folder, there is a moddesc.ini file, along with the modded files and folders that make up the mod. The moddesc.ini file describes the mod and what features of M3 the mod will use for both displaying the mod and its options to the user, as well as how the mod is installed.
 
+![Mod folder structure](https://i.imgur.com/vAZUjPa.png)
 
 Targetting different versions indicates which versions of Mod Manager can use your mod and what features/mod operations you can describe in your moddesc file. For the most part it is best to use the latest version, as the automatic updater in Mod Manager brings most users to the latest version. If you are making simple mods, sometimes using an older moddesc format is easier.
 
