@@ -224,67 +224,51 @@ The [CUSTOMDLC] header is likely the most important header for mod developers. I
 
 The following descriptors are supported by this header. They are explained in more detail below the table.
 
-[CUSTOMDLC] Descriptors
-Descriptor	Value	Purpose & Notes	Required	Supported Versions
-sourcedirs	Unquoted Semicolon Separated List (String)	List of directory names in this mod folder that will be installed into the game's DLC folder.	Yes	3.1+
-destdirs	Unquoted Semicolon Separated List (String)	List of directory names that will be created in the game's DLC folder. The corresponding folder in the sourcedirs list will be placed here. Typically the destdirs and sourcedirs list are identical, but they can be different if you prefer a different naming scheme.	Yes	3.1+
-altfiles	Unquoted Comma Separated List (AltFile)	List of AltFile structs that define an alternative set of files to install (or not install). You can make these alternate files automatically part of the mod (such as substituting a file if a DLC exists) or have them be manually chosen by the user, like game files that use lower resolution. See the AltFile struct information below.	No	4.2+
-altdlc	Unquoted Comma Separated List (AltDLC)	List of AltDLC structs that define an alternative set of Custom DLC to install (or not install). You can make these alternate dlcs automatically part of the mod (such as adding a DLC if another DLC is not present) or have them be manually chosen by the user, like adding more squadmates to a mod. You can also add files to an existing Custom DLC that you are going to install if you want to have a modular style CustomDLC that is customized for every user. See the AltDLC struct information below.	No	4.4+
-outdatedcustomdlc	Unquoted Semicolon Separated List (String)	List of foldernames that should not be present in the game's DLC folder after installation. You can use this descriptor to have Mod Manager delete old versions of the mod (if you renamed it), remove outdated compatibility packs, and remove known incompatible mods. The user is prompted to delete the folders if any exist.	No	4.4+
-requireddlc	Unquoted Semicolon Separated List (String)	List of DLC foldernames that are required to be installed before this mod can be installed. For example, if your mod depends on Extended Cut, you would put DLC_CON_END. You can also require multiple DLC to be installed.	No	5.0+
-altfiles specification
-The altfiles descriptor allows you to substitute, add, or remove files from your Custom DLC job based on the existence, or non existence, of a DLC. It uses a list of parenthesis objects. Below is a substition done in SP Controller Support for example, which is targeting ModDesc 5.0.
+### [CUSTOMDLC] Descriptors
+|Descriptor|Value|Purpose & Notes|Required|Supported Versions|
+|--- |--- |--- |--- |--- |
+|sourcedirs|Unquoted Semicolon Separated List (String)|List of directory names in this mod folder that will be installed into the game's DLC folder.|Yes|3.1+|
+|destdirs|Unquoted Semicolon Separated List (String)|List of directory names that will be created in the game's DLC folder. The corresponding folder in the sourcedirs list will be placed here. Typically the destdirs and sourcedirs list are identical, but they can be different if you prefer a different naming scheme.|Yes|3.1+|
+|altfiles|Unquoted Comma Separated List (AltFile)|List of AltFile structs that define an alternative set of files to install (or not install). You can make these alternate files automatically part of the mod (such as substituting a file if a DLC exists) or have them be manually chosen by the user, like game files that use lower resolution. See the AltFile struct information below.|No|4.2+|
+|altdlc|Unquoted Comma Separated List (AltDLC)|List of AltDLC structs that define an alternative set of Custom DLC to install (or not install). You can make these alternate dlcs automatically part of the mod (such as adding a DLC if another DLC is not present) or have them be manually chosen by the user, like adding more squadmates to a mod. You can also add files to an existing Custom DLC that you are going to install if you want to have a modular style CustomDLC that is customized for every user. See the AltDLC struct information below.|No|4.4+|
+|outdatedcustomdlc|Unquoted Semicolon Separated List (String)|List of foldernames that should not be present in the game's DLC folder after installation. You can use this descriptor to have Mod Manager delete old versions of the mod (if you renamed it), remove outdated compatibility packs, and remove known incompatible mods. The user is prompted to delete the folders if any exist.|No|4.4+|
+|requireddlc|Unquoted Semicolon Separated List (String)|List of DLC foldernames that are required to be installed before this mod can be installed. For example, if your mod depends on Extended Cut, you would put DLC_CON_END. You can also require multiple DLC to be installed.|No|5.0+|
 
+## Alternates - conditional file installation both manual and automatic
+Alternates are a feature of M3 that allow you to change what is installed based on current game state, and manually so user can choose a supported configuration of your mod. It is a complex but powerful system, and many users enjoy these features given feedback I have received.
+
+**Note that these only take place at install time. So installation order for automatic configuration can matter! If a conditional DLC is installed after your mod, it may make mod install different than if it it was installed before.**
+
+### altfiles specification
+The altfiles descriptor allows you to substitute, add, or remove files from your BASEGAME, Official DLC, or CUSTOMDLC job based on the existence, or non existence, of one or more other DLC. It uses a list of parenthesis objects. Below is a substitution done in SP Controller Support for example, which is targeting ModDesc 5.0.
+```
 [CUSTOMDLC]
 sourcedirs = DLC_CON_XBX
 destdirs = DLC_CON_XBX
 altfiles=((Condition=COND_DLC_PRESENT, ConditionalDLC=GENESIS2, ModOperation=OP_SUBSTITUTE, ModFile=DLC_CON_XBX/CookedPCConsole/BioP_Char.pcc, AltFile=GENESIS2/BioP_Char.pcc, Description="Enables Genesis 2 DLC to work in character creation"))
+```
+
 The altfiles descriptor takes a list of structs in parenthesis. The entire list is also encapsulated in parenthesis, as shown in the above example by the first and last parenthesis encapsulating a single object that is also in parenthesis. This object is a list of comma separated values in the format of Variable=Value. Value is sometimes in quotes (for some strings) and other times not (if the string cannot have spaces). The table below shows what variables are accepted in this struct and how they work. All operations are transparently applied at mod loading time unless they use COND_MANUAL.
 
-altfiles struct variables
-Variable Name	Value	Purpose & Notes	Required
-Condition	Unquoted String	Specifies what operation to perform if the condition for the conditional DLC is true. Valid values are as follows:
-COND_DLC_PRESENT - listed ConditionalDLC is installed
-COND_DLC_NOT_PRESENT - listed ConditionalDLC is not installed
-COND_MANUAL - user must manually choose this alternate file from the mod utils menu
-Yes
-ConditionalDLC	ModDesc Header or DLC Folder Name (Unquoted String)	Conditional DLC to check for. This can be a ModDesc header (as listed above) or a DLC folder name like DLC_CON_BackOff. If using a header it will be resolved to the DLC folder name. The condition is checked against this DLC in the game's DLC folder and will cause this alt file to be applied or not applied when the mod is installed.	if any condition except COND_MANUAL
-ModOperation	Unquoted String	Specifies what operation to perform if the condition for the conditional DLC is true. Valid values are as follows:
-OP_SUBSTITUTE - change a file that is being installed
-OP_INSTALL - add a file to the Custom DLC (will autotoc after install)
-OP_NOINSTALL - remove a file from the Custom Dlc (will autotoc after install)
-These operations are applied at install time and do not modify anything in the mod's folder in Mod Manager.	Yes
-ModFile	Relative Replacement File Path (Unquoted String)	This variable points to the file that the Mod Operation will be performed on. Its use changes a bit depending on the condition:
-OP_SUBSTITUTE or OP_INSTALL - relative file path from the mod's folder to the file to perform on (e.g. DLC_CON_XBX/CookedPCConsole/BioP_Char.pcc). The file path listed by ModFile will be installed to this file in the game's DLC folder.
-OP_INSTALL - points to a a new, unused file path that will be added to the job (e.g. DLC_CON_XBX/CookedPCConsole/FileAddedToDLC.pcc).
-if using OP_INSTALL or OP_SUBSTITUTE
-ModAltFile	Relative DLC Installation Path (Unquoted String)	Points to a replacement file or a new file that will be substituted or added to the game. This is an unquoted path to your new file, relative to the mod's folder in Mod Manager. In the above example, the alt file that will be used is in the GENESIS2 folder, named BioP_Char.pcc.	Yes
-Description	Quoted String	This variable sets the description of the operation that is shown in Mod Manager's Mod Utils list in 4.4.1 and above. In previous versions of Mod Manager this variable was not displayed. If this variable is not present, Mod Manager automatically generates a description of the operation, which is fairly ugly (and does not convey its purpose) to the user.	No
-altdlc specification
+#### altfiles struct variables
+|Variable Name|Value|Purpose & Notes|Required|
+|--- |--- |--- |--- |
+|Condition|Unquoted String|Specifies what operation to perform if the condition for the conditional DLC is true. Valid values are as follows:COND_DLC_PRESENT - listed ConditionalDLC is installedCOND_DLC_NOT_PRESENT - listed ConditionalDLC is not installedCOND_MANUAL - user must manually choose this alternate file from the mod utils menu|Yes|
+|ConditionalDLC|ModDesc Header or DLC Folder Name (Unquoted String)|Conditional DLC to check for. This can be a ModDesc header (as listed above) or a DLC folder name like DLC_CON_BackOff. If using a header it will be resolved to the DLC folder name. The condition is checked against this DLC in the game's DLC folder and will cause this alt file to be applied or not applied when the mod is installed.|if any condition except COND_MANUAL|
+|ModOperation|Unquoted String|Specifies what operation to perform if the condition for the conditional DLC is true. Valid values are as follows:OP_SUBSTITUTE - change a file that is being installedOP_INSTALL - add a file to the Custom DLC (will autotoc after install)OP_NOINSTALL - remove a file from the Custom Dlc (will autotoc after install)These operations are applied at install time and do not modify anything in the mod's folder in Mod Manager.|Yes|
+|ModFile|Relative Replacement File Path (Unquoted String)|This variable points to the file that the Mod Operation will be performed on. Its use changes a bit depending on the condition:OP_SUBSTITUTE or OP_INSTALL - relative file path from the mod's folder to the file to perform on (e.g. DLC_CON_XBX/CookedPCConsole/BioP_Char.pcc). The file path listed by ModFile will be installed to this file in the game's DLC folder.OP_INSTALL - points to a a new, unused file path that will be added to the job (e.g. DLC_CON_XBX/CookedPCConsole/FileAddedToDLC.pcc).|if using OP_INSTALL or OP_SUBSTITUTE|
+|ModAltFile|Relative DLC Installation Path (Unquoted String)|Points to a replacement file or a new file that will be substituted or added to the game. This is an unquoted path to your new file, relative to the mod's folder in Mod Manager. In the above example, the alt file that will be used is in the GENESIS2 folder, named BioP_Char.pcc.|Yes|
+|Description|Quoted String|This variable sets the description of the operation that is shown in Mod Manager's Mod Utils list in 4.4.1 and above. In previous versions of Mod Manager this variable was not displayed. If this variable is not present, Mod Manager automatically generates a description of the operation, which is fairly ugly (and does not convey its purpose) to the user.|No|
+
+### altdlc specification
 altdlc allows you to add a folder of files to a CustomDLC based on the installed game state. You can alternatively add an entire Custom DLC folder to the game using this specification. This is useful for automatically applying compatibility packs if your mod has known incompatibilities with another, as you can detect that and automatically reconfigure your mod to work around it. You can also have manual options to allow users to add their own developer-provided options, like lower resolution asset files.
 
-altdlc struct variables
-Variable Name	Value	Purpose & Notes	Required
-Condition	Unquoted String	Specifies what operation to perform if the condition for the conditional DLC is true. Valid values are as follows:
-COND_DLC_PRESENT - listed ConditionalDLC is installed
-COND_DLC_NOT_PRESENT - listed ConditionalDLC is not installed
-COND_ANY_DLC_NOT_PRESENT - any of the items in the ConditionalDLC list are not present. The ConditionalDLC parameter is a list when this condition is used.
-COND_ALL_DLC_PRESENT - all items in the ConditionalDLC list are present. The ConditionalDLC parameter is a list when this condition is used.
-COND_ANY_DLC_PRESENT - any items in the ConditionalDLC list are present. The ConditionalDLC parameter is a list when this condition is used.
-COND_ALL_DLC_NOT_PRESENT - all items in the ConditionalDLC list are not present. The ConditionalDLC parameter is a list when this condition is used.
-COND_MANUAL - user must manually choose this alternate file from the mod utils menu
-Yes
-ConditionalDLC	List or Singular ModDesc Header or DLC Folder Name (Unquoted String)	Conditional DLC to check for. The format of this parameter changes depending on which Condition is used.
-Singular: ConditionalDLC=CITADEL
-List: ConditionalDLC=(CITADEL;LEVIATHAN;OMEGA)
-This can be a ModDesc header (as listed above) or a DLC folder name like DLC_CON_BackOff. If using a header it will be resolved to the DLC folder name. The Condition combined with the ConditionalDLC is checked against the user's current DLC folder when being installed.	if any condition except COND_MANUAL
-ModOperation	Unquoted String	Specifies what operation to perform if the condition for the conditional DLC is true. Valid values are as follows:
-OP_ADD_CUSTOMDLC - adds a CustomDLC folder to the mod when installing.
-OP_ADD_FOLDERFILES_TO_CUSTOMDLC - adds the contents of a folder to the destination Custom DLC directory.
-These operations are applied at install time and do not modify anything in the mod's folder in Mod Manager.	Yes
-ModAltDLC	Relative Path To Alternate Directory (Unquoted String)	This variable points to the folder that the Mod Operation will be performed on. For example, if you were detecting that a specific mod was installed and you had patch files in a subdirectory Patches\CompatPatches, you would use the value of Patches\CompatPatchesc. It should point directly to the root of the files if you are adding all files, if you are adding a CUSTOMDLC you should point to the root of the DLC such as DLC_MOD_PATCHDLC.	Yes
-ModDestDLC	Relative Folder Installation Path (Unquoted String)	Points to the destination you will be copying the ModAltDLC item to. The value you use changes depending on what your operation is:
-OP_ADD_CUSTOMDLC - The destination foldername in the DLC folder. Typically this will be the same as the DLC name itself, e.g. DLC_MOD_PATCHDLC.
-OP_ADD_FOLDERFILES_TO_CUSTOMDLC - Relative path from the DLC directory to where the files will be installed to. For example, if I was adding files to part of this mod's DLC_MOD_SuperCompatPatch directory, I would specify DLC_MOD_SuperCompatPatch/CookedPCConsole. Files from within the ModAltDLC folder path will be copied into DLC_MOD_SuperCompatPatch/CookedPCConsole at install time in the DLC directory.
-Yes
-Description	Quoted String	This variable sets the description of the operation that is shown in Mod Manager's Mod Utils list in 4.4.1 and above. In previous versions of Mod Manager this variable was not displayed. If this variable is not present, Mod Manager automatically generates a description of the operation, which is fairly ugly (and does not convey its purpose) to the user.	Recommended
+#### altdlc struct variables
+|Variable Name|Value|Purpose & Notes|Required|
+|--- |--- |--- |--- |
+|Condition|Unquoted String|Specifies what operation to perform if the condition for the conditional DLC is true. Valid values are as follows:COND_DLC_PRESENT - listed ConditionalDLC is installedCOND_DLC_NOT_PRESENT - listed ConditionalDLC is not installedCOND_ANY_DLC_NOT_PRESENT - any of the items in the ConditionalDLC list are not present. The ConditionalDLC parameter is a list when this condition is used.COND_ALL_DLC_PRESENT - all items in the ConditionalDLC list are present. The ConditionalDLC parameter is a list when this condition is used.COND_ANY_DLC_PRESENT - any items in the ConditionalDLC list are present. The ConditionalDLC parameter is a list when this condition is used.COND_ALL_DLC_NOT_PRESENT - all items in the ConditionalDLC list are not present. The ConditionalDLC parameter is a list when this condition is used.COND_MANUAL - user must manually choose this alternate file from the mod utils menu|Yes|
+|ConditionalDLC|List or Singular ModDesc Header or DLC Folder Name (Unquoted String)|Conditional DLC to check for. The format of this parameter changes depending on which Condition is used.Singular: ConditionalDLC=CITADELList: ConditionalDLC=(CITADEL;LEVIATHAN;OMEGA)This can be a ModDesc header (as listed above) or a DLC folder name like DLC_CON_BackOff. If using a header it will be resolved to the DLC folder name. The Condition combined with the ConditionalDLC is checked against the user's current DLC folder when being installed.|if any condition except COND_MANUAL|
+|ModOperation|Unquoted String|Specifies what operation to perform if the condition for the conditional DLC is true. Valid values are as follows:OP_ADD_CUSTOMDLC - adds a CustomDLC folder to the mod when installing.OP_ADD_FOLDERFILES_TO_CUSTOMDLC - adds the contents of a folder to the destination Custom DLC directory.These operations are applied at install time and do not modify anything in the mod's folder in Mod Manager.|Yes|
+|ModAltDLC|Relative Path To Alternate Directory (Unquoted String)|This variable points to the folder that the Mod Operation will be performed on. For example, if you were detecting that a specific mod was installed and you had patch files in a subdirectory Patches\CompatPatches, you would use the value of Patches\CompatPatchesc. It should point directly to the root of the files if you are adding all files, if you are adding a CUSTOMDLC you should point to the root of the DLC such as DLC_MOD_PATCHDLC.|Yes|
+|ModDestDLC|Relative Folder Installation Path (Unquoted String)|Points to the destination you will be copying the ModAltDLC item to. The value you use changes depending on what your operation is:OP_ADD_CUSTOMDLC - The destination foldername in the DLC folder. Typically this will be the same as the DLC name itself, e.g. DLC_MOD_PATCHDLC.OP_ADD_FOLDERFILES_TO_CUSTOMDLC - Relative path from the DLC directory to where the files will be installed to. For example, if I was adding files to part of this mod's DLC_MOD_SuperCompatPatch directory, I would specify DLC_MOD_SuperCompatPatch/CookedPCConsole. Files from within the ModAltDLC folder path will be copied into DLC_MOD_SuperCompatPatch/CookedPCConsole at install time in the DLC directory.|Yes|
+|Description|Quoted String|This variable sets the description of the operation that is shown in Mod Manager's Mod Utils list in 4.4.1 and above. In previous versions of Mod Manager this variable was not displayed. If this variable is not present, Mod Manager automatically generates a description of the operation, which is fairly ugly (and does not convey its purpose) to the user.|Recommended|
