@@ -55,37 +55,58 @@ The **modsite** value will be a clickable link in the description panel of the m
 ### Deploying your mod
 You should deploy your mod through M3 by going to the Mod Utils menu and doing Developer options > Deploy Mod. Deploying a mod prepares it for distribution through a highly optimized 7z file that features high compression (so users spend less time downloading, you spend less time uploading) while having very fast parsing support when the file is dropped onto M3.
 
-Manually 7z'ing your mod folder will still allow it to work in M3 but the larger your mod is, the longer it will take to display the import options to the user. This is because M3 appends the moddesc.ini files to the 7z archive without compression in a second pass. This ensures that M3 does not have to decompress anything to read the moddesc for your mod.
+Manually 7z'ing your mod folder will still allow it to work in M3 but the larger your mod is, the longer it will take to display the import options to the user. This is because M3 appends the moddesc.ini files to the 7z archive without compression in a second pass. This ensures that M3 does not have to decompress anything to read the moddesc for your mod, and results in instantaneous display of the embedded mods to the end user.
 
 # Mod Manager Advanced Moddesc Format
-Headers and Descriptors
-Mod Manager mods are defined by their moddesc.ini files which are located in the mod folder. The folder, mod files and this moddesc.ini file make a Mod Manager Mod. The moddesc.ini format has 2 key terms: Headers and descriptors. Headers are items in brackets like [ModManager] or [CUSTOMDLC]. Under these headers are descriptors, which describe items for the header above it, such as sourcedirs and serverfolder. Descriptors will apply to the most recently listed header in the file. Both of these items are case sensitive.
+## Headers and Descriptors
+Mod Manager mods are defined by their moddesc.ini files which are located in the mod folder. The folder, mod files and this moddesc.ini file make a Mod Manager Mod. The moddesc.ini format has 2 key terms: **Headers** and **Descriptors**. 
 
-Version Targetting
-Mod Manager is fully backwards compatible with mods targetting older versions of moddesc, but upgrading a mod's moddesc version without upgrading the contents of the file may not work properly as different moddesc versions are parsed differently. Mod Manager can load mods targetting newer versions, but theres a good chance it won't support the new features from that moddesc version. This is rarely an issue as Mod Manager's automatic updater prompts users for updates on startup.
+Headers are items in brackets like [ModManager] or [CUSTOMDLC]. Under these headers are descriptors, which describe items for the header above it, such as sourcedirs and serverfolder. Descriptors will apply to the most recently listed header in the file. Both of these items are case sensitive.
 
-Moddesc.ini's 4 main components
-Moddesc.ini's file format has 4 main components: The [ModManager] header, which contains the targetting information, the [ModInfo] header, which contains display information and information about the mod, the [UPDATES] header which contains deployment and updater service information, and then the actual mod task headers themselves such as [CUSTOMDLC] or [RETALIATION].
+## Version Targetting
+ME3Tweaks Mod Manager is fully backwards compatible with mods targeting older versions of moddesc, but upgrading a mod's moddesc version without upgrading the contents of the file may not work properly as different moddesc versions are parsed differently. 
 
-[ModManager] Header
-The [ModManager] header is a required header for all moddesc.ini files. It supports a single descriptor, cmmver, which is set to a specific version to tell Mod Manager how to parse the file. You can do this to ensure forwards compatibilty, in the event I have to change how moddesc parsing works - I will always strive to ensure a version targetting a previous version will remain usable in the future. If you are building a mod, I suggest targeting at least 5.0, which is last version 32-bit Mod Manager supported. Otherwise use whatever the latest version is, as deployment support typically is built around the latest version.
+_There is one notable exception to this backwards compatibility - files that do not fully conform to the moddesc.ini spec but worked due to a bug in the parser may break when being used with ME3Tweaks Mod Manager. **Item lists that are surrounded by ( and ) must have the correct amount of parenthesis or M3 will mark the mod as invalid!**_
+
+M3 will refuse to load mods higher than it's listed supported moddesc version. This is not really an issue you should worry about as I typically restrict developers from releasing mods with new moddesc features until the userbase has full access to a supported version of M3 through it's built-in updater.
+
+## Moddesc.ini's 4 main components
+Moddesc.ini's file format has 4 main components: 
+
+ - The [ModManager] header, which contains the targetting information, 
+ - the [ModInfo] header, which contains display information and information about the mod, 
+ - the [UPDATES] header which contains deployment and updater service information, 
+ - The mod task headers such as [CUSTOMDLC] or [RETALIATION]
+
+![Moddesc](https://i.imgur.com/xCMVcLn.png)
+
+### [ModManager] Header
+The [ModManager] header is a required header for all moddesc.ini files. It supports a single descriptor, **cmmver**, which is set to a specific version to tell Mod Manager how to parse the file, and what features may or may not be used by the parser. You may see this referred to as **moddesc version**. You assign this value to ensure forwards compatibility, in the event I have to change how moddesc parsing works - I will always strive to ensure a version targeting a previous version will remain usable in the future. 
+
+#### ME3 Mods
+If you are building a mod for ME3, the lowest version I suggest using is 5.0, as this is the last 32-bit mod manager version. Otherwise use whatever the latest version is, as deployment support typically is built around the latest version.
+
+#### ME1, ME2 Mods
+If you are building a mod for ME1 or ME2 you must target a minimum of moddesc version 6, which is the first version that M3 supported. ME3CMM does not support ME1 or ME2, and will reject mods with a cmmver of 6.
 
 Valid values are listed below with the main highlights of that release:
 
-Moddesc features by version
-cmmver Version	Release highlights
-1.0/1.1	Basic Coalesced.bin swapping only
-2.0	Supports modifying SOME of the official game DLC (see headers table below)
-3.0	Supports modifing the basegame and TESTPATCH DLC
-3.1/4.0	Supports installation of Custom DLC mods
-4.1	Supports adding and removing files from the game
-4.2	Supports the altfiles descriptor for CustomDLC, supports sideloading, blacklisting, and manifest building tags
-4.3	Supports marking added files as read only, supports modding balance changes
-4.4	Supports the altdlc and outdatedcustomdlc descriptors for CustomDLC
-4.5	Supports the altfiles descriptor in OFFICIAL headers. I do not recommend targetting this version as OP_SUBSTITUTE behaves diffferently due to backwards compatibility.
-5.0	Supports the requireddlc descriptor to require specific DLC(s) to be installed before mod will install
-5.1	Supports the additionaldeploymentfolders descriptor to allow inclusion of additional folders that are not specifically installed
-6.0	Ported program to C# with significant improvements to the codebase, support for all 3 trilogy games. Currently in development.
+### Moddesc features by version
+| cmmver Version | Games supported | Release date | Release Highlights                                                                                                                                                   |
+|----------------|-----------------|--------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 1.0/1.1        | ME3             | 2012         | Basic Coalesced.bin swapping only                                                                                                                                    |
+| 2.0            | ME3             | 2013         | Supports modifying SOME of the official game DLC (see headers table below)                                                                                           |
+| 3.0            | ME3             | 2014         | Supports modifying the basegame and TESTPATCH DLC                                                                                                                    |
+| 3.1/4.0        | ME3             | 2015         | Supports installation of Custom DLC mods                                                                                                                             |
+| 4.1            | ME3             | 2015         | Supports adding and removing files from the game                                                                                                                     |
+| 4.2            | ME3             | 2016         | Supports the altfiles descriptor for CustomDLC, supports sideloading, blacklisting, and manifest building tags                                                       |
+| 4.3            | ME3             | 2016         | Supports marking added files as read only, supports modding balance changes                                                                                          |
+| 4.4            | ME3             | 2016         | Supports the altdlc and outdatedcustomdlc descriptors for CustomDLC                                                                                                  |
+| 4.5            | ME3             | 2017         | Supports the altfiles descriptor in OFFICIAL headers. I do not recommend targeting this version as OP_SUBSTITUTE behaves differently due to backwards compatibility. |
+| 5.0            | ME3             | 2017         | Last 32-bit version. Supports the requireddlc descriptor to require specific DLC(s) to be installed before mod will install                                          |
+| 5.1            | ME3             | 2018         | Last ME3CMM version. Supports the additionaldeploymentfolders descriptor to allow inclusion of additional folders that are not specifically installed                |
+| 6.0            | ME1/ME2/ME3     | 2019         | First M3 version. In development. Supports customization of alternate auto/not-applicable text,                                                                      |
+
 If a cmmver descriptor is not set, the default 1.0 value will be used.
 
 [ModInfo] Header
