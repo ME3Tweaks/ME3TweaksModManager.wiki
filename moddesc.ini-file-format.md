@@ -1,4 +1,5 @@
-UNDER CONSTRUCTION
+**You may find this document easier to read if you remove the sidebar on GitHub. Right click this text and select Inspect. Collapse the div tree item and look one beneath it - it should be id of wiki-rightbar. Delete this element. **
+![Get rid of sidebar](https://i.imgur.com/O6vmcoW.png)
 
 
 ME3Tweaks Mod Manager (which will be written as M3 from now on in this document) allows users to organize mods as well as deploy them into the each game of the Mass Effect Trilogy. It is designed to be friendly for users and powerful for developers - as a developer, you do not need to worry about users not installing the binkw32 bypass or manually running AutoTOC - M3 takes care of this all in the background for users. You can focus on developing your mods and my program will take care of the user side of things. The documentation in this article is specific to M3 and should not be applied to Mass Effect 3 Mod Manager, as it does not support moddesc version 6 or higher.
