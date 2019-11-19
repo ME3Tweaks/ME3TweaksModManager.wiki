@@ -61,9 +61,39 @@ Manually 7z'ing your mod folder will still allow it to work in M3 but the larger
 ## Headers and Descriptors
 Mod Manager mods are defined by their moddesc.ini files which are located in the mod folder. The folder, mod files and this moddesc.ini file make a Mod Manager Mod. The moddesc.ini format has 2 key terms: **Headers** and **Descriptors**. 
 
-Headers are items in brackets like [ModManager] or [CUSTOMDLC]. Under these headers are descriptors, which describe items for the header above it, such as sourcedirs and serverfolder. Descriptors will apply to the most recently listed header in the file. Both of these items are case sensitive.
+Headers are items in brackets like [ModManager] or [CUSTOMDLC]. 
 
-## Version Targetting
+Under these headers are descriptors, which describe items for the header above it, such as sourcedirs and serverfolder. Descriptors will apply to the most recently listed header in the file. Both of these items are case sensitive. 
+
+Descriptor spacing does not matter. The values before the = and after it are trimmed of outer whitespace. The following all parse to equivalent items:
+```
+descriptor = value
+descriptor=value
+descriptor   =    value
+```
+
+In M3, the parser for a moddesc.ini file is more strict than it was for ME3CMM. A few examples of things that will cause a mod to fail parsing include:
+ - A line without a = on it that is not a ;comment, that is not a header, or is not blank. 
+ - Non-matching ( and ) in a list descriptor.  A ) must always be opened by a ( unless in a quoted string. An unclosed ( or an unexpected ) that has no matching opening ( will cause the parser to mark the mod as invalid.
+ - Duplicate descriptor keys. The M3 moddesc.ini parser is set to not allow duplicate descriptor keys and will throw an error if you try to use one.
+
+## Structs
+Some descriptors use structs, which are modeled after how BioWare's Coalesced.ini and decompiled Coalesced.bin files are. A struct is a list of keys mapped to values. The keys are always unquoted and will never contain spaces. The values may be quoted or unquoted. M3 supports both - ME3CMM has a relatively weak implementation of a struct parser and may or may not work in some instances.
+
+Any value that contains a space MUST be quoted. All key/value pairs must be separated by a comma. Text inside of "quotes" will not trigger the special characters , ) or (. You can escape the quote symbol by putting a backslash in front of it: \\".
+
+## Struct lists
+Some descriptors use a list of structs. Lists are formed by an opening and closing parenthesis, with each struct separated by a comma. **This is an additional set of parenthesis! Structs have their own enclosing parenthesis.** However, a one item struct list does not have to be surrounded by an additional set of parenthesis. You can choose to leave them on or off for one item lists.
+
+Some examples:
+
+```
+twoitemlist=((X=1, Y=1),(X=2,X=3))
+oneitemlist=((text="hello there", speaker=obiwan))
+anotheroneitemlist=(text="GENERAL KENOBI!", speaker=GeneralGreivous)
+```
+
+## Version Targeting
 ME3Tweaks Mod Manager is fully backwards compatible with mods targeting older versions of moddesc, but upgrading a mod's moddesc version without upgrading the contents of the file may not work properly as different moddesc versions are parsed differently. 
 
 _There is one notable exception to this backwards compatibility - files that do not fully conform to the moddesc.ini spec but worked due to a bug in the parser may break when being used with ME3Tweaks Mod Manager. **Item lists that are surrounded by ( and ) must have the correct amount of parenthesis or M3 will mark the mod as invalid!**_
@@ -91,7 +121,7 @@ If you are building a mod for ME1 or ME2 you must target a minimum of moddesc ve
 
 Valid values are listed below with the main highlights of that release:
 
-### Moddesc features by version
+#### Moddesc features by version
 | cmmver Version | Games supported | Release date | Release Highlights                                                                                                                                                   |
 |----------------|-----------------|--------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | 1.0/1.1        | ME3             | 2012         | Basic Coalesced.bin swapping only                                                                                                                                    |
@@ -112,17 +142,20 @@ If a cmmver descriptor is not set, the default 1.0 value will be used.
 ## [ModInfo] Header
 The [ModInfo] Header is used for the description, version, and other information about the mod that the user will see in Mod Manager. It also houses the ME3Tweaks Updater Service information. 
 
-[ModInfo] Supported Descriptors
-Descriptor	Value	Purpose & Notes	Required	Supported Versions
-modname	Unquoted String	Mod name displayed in Mod Manager	Yes	All
-moddesc	Unquoted String	Mod description shown on Mod Manager. Newlines can be inserted by adding <br> where you want the newline.	Yes	All
-modver	Floating Point Number	Mod version, as shown in Mod Manager. This value is also used to detect updates. Required for mod deployment and use of the updater service.	No	All
-moddev	Unquoted String	Mod developer(s). Shown in the mod description panel.	No	All
-modcoal	Integer Number	Any value other than zero indicates that there is a coalesced swap job for Mod Manager 2.0 mods. A file named Coalesced.bin must be in the same folder as moddesc.ini. This variable only works with moddesc targeting version 2.0. Moddesc 1.0 only does coalesced swap, and Moddesc 3.0 and above is done by adding a [BASEGAME] header with a replacement of /BIOGame/CookedPCConsole/Coalesced.bin.	No	2.0 only
-modmp	Unquoted String	Text to show if the mod affects MP. This descriptor has been deprecated and may stop being parsed by Mod Manager in the future.	No	1.0 - 5.1
-modsite	Unquoted String (URL)	If present, a clickable link anchored at the bottom of the mod description panel will go to this URL. You should put the page that users can go to for support as this is the main reason they will go there.	No	All
-modid	Integer Number	ModMaker Mod ID. Should not be manually added to any mods. Value is shown in the mod description panel and used for checking for updates.	No	All
-updatecode	Integer Number	ME3Tweaks Updater Service update code. This is used to get the manifest from ME3Tweaks for classic mods. If you don't have an update code assigned from ME3Tweaks, don't use this descriptor.	No	All
+### [ModInfo] Descriptors
+|Descriptor|Value|Purpose & Notes|Required|Supported Versions|
+|--- |--- |--- |--- |--- |
+|modname|String|Mod name displayed in Mod Manager|Yes|All|
+|moddesc|Unquoted String|Mod description shown on Mod Manager. Newlines can be inserted by adding `<br>` where you want the newline.|Yes|All|
+|modver|Floating Point Number|Mod version, as shown in Mod Manager. This value is also used to detect updates. Required for mod deployment and use of the updater service.|No|All|
+|moddev|Unquoted String|Mod developer(s). Shown in the mod description panel.|No|All|
+|modcoal|Integer Number|Any value other than zero indicates that there is a coalesced swap job for Mod Manager 2.0 mods. A file named Coalesced.bin must be in the same folder as moddesc.ini. This variable only works with moddesc targeting version 2.0. Moddesc 1.0 only does coalesced swap, and Moddesc 3.0 and above is done by adding a [BASEGAME] header with a replacement of /BIOGame/CookedPCConsole/Coalesced.bin.|No|2.0 only|
+|modmp|Unquoted String|Text to show if the mod affects MP. This descriptor has been deprecated and may stop being parsed by Mod Manager in the future.|No|1.0 - 5.1|
+|modsite|Unquoted String (URL)|If present, a clickable link anchored at the bottom of the mod description panel will go to this URL. You should put the page that users can go to for support as this is the main reason they will go there.|No|All|
+|modid|Integer Number|ModMaker Mod ID. Should not be manually added to any mods. Value is shown in the mod description panel and used for checking for updates.|No|All|
+|updatecode|Integer Number|ME3Tweaks Updater Service update code. This is used to get the manifest from ME3Tweaks for classic mods. If you don't have an update code assigned from ME3Tweaks, don't use this descriptor.|No|All|
+
+
 Note that at some point I may move updatecode to the [UPDATES] section, however I will keep backwards compatibility. I may have Mod Manager automatically move it to the correct section.
 
 [UPDATES] Header
