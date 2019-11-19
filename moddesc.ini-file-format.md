@@ -27,6 +27,7 @@ Archive distribution in the Mass Effect Trilogy scene is the standard (for non-t
  - Smart screen on windows will say this file is not common and make it harder for end users to run
  - It completely bypasses any sort of logical checks, like if ALOT is installed. If you install after ALOT for example, it'll completely ruin the mod you just installed
  - Uninstall entries are left in the registry that make it think it's still installed when it's actually not and will confuse end users
+ - Automatically overwriting bink bypass with your own version can disable some mods because there are different variants of bink bypass that have different features
 
 M3 mods are mods that are designed to be able to be manually installed by users - if they choose to do so, but optimally are installed through M3. M3 facilitates checks and provides features to the end user such as library management, update checks, relevant mod information, modding rule enforcement and automatic configuration of mods based on the current game state. Deployment of a mod through M3 will make the file size smaller through optimized 7z compression settings designed for the types of files we work on in the scene, as well as perform sanity checks on your mod (such as for broken textures and audio).
 
