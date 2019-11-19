@@ -137,7 +137,7 @@ Valid values are listed below with the main highlights of that release:
 | 5.1            | ME3             | 2018         | Last ME3CMM version. Supports the additionaldeploymentfolders descriptor to allow inclusion of additional folders that are not specifically installed                |
 | 6.0            | ME1/ME2/ME3     | 2019         | First M3 version. In development. Supports customization of alternate auto/not-applicable text, multi-dlc metacmm names, game directory structured automapping of source folders and more. Plans to have multi-alternates (multiple alt operations in a single alternate) and basegame-only file delta application (for things like sfxgame) are scheduled but not implemented yet.                                                                     |
 
-If a cmmver descriptor is not set, the default 1.0 value will be used.
+If a cmmver descriptor is not set, the default 1.0 value will be used, which has almost no features.
 
 ## [ModInfo] Header
 The [ModInfo] Header is used for the description, version, and other information about the mod that the user will see in Mod Manager. It also houses the ME3Tweaks Updater Service information. 
@@ -156,20 +156,18 @@ The [ModInfo] Header is used for the description, version, and other information
 |updatecode|Integer Number|ME3Tweaks Updater Service update code. This is used to get the manifest from ME3Tweaks for classic mods. If you don't have an update code assigned from ME3Tweaks, don't use this descriptor.|No|All|
 
 
-Note that at some point I may move updatecode to the [UPDATES] section, however I will keep backwards compatibility. I may have Mod Manager automatically move it to the correct section.
-
-[UPDATES] Header
+### [UPDATES] Header
 The UPDATES header is used when deploying your mod as well as information about how it is stored on the ME3Tweaks Updater service, if you choose to use it.
 
-[UPDATES] Supported Descriptors
-Descriptor	Value	Purpose & Notes	Required	Supported Versions
-serverfolder	Unquoted String	Path to your server storage area. Typically this is 3rdparty/<username>/modname. This is only used when generating the manifest.	Required for Updater Service, Not used for Deployment	All
-blacklistedfiles	Unquoted Semicolon Separated List (String)	Relative file paths here from the mod's root directory will be deleted upon update. This is used to delete old files that may have fallen out of the scope of the mod folders. For example, I used to ship a .cmd file with SP Controller Support, which I blacklisted to ensure it was deleted on update so it would no longer be used.	Optional for Updater Service, Not used for Deployment	4.2+
-sideloadonly	Unquoted Semicolon Separated List (String)	Relative file paths in this list will be marked as sideload only. This can be used if you are shipping a very large update which is too large to be used on the updater service. When building the manifest, files marked as sideload only will be packaged into a file that then must be imported as a sideload package when dropped onto the Mod Manager interface. This is a very advanced feature only used in very rare circumstances. Requires sideloadurl.	Optional for Updater Service, Not used for Deployment	4.2 - 5.1
-Unsupported in Mod Manager 6+
-sideloadurl	Unquoted Semicolon Separated List (String)	URL to download the sideload package from. This is a static link, typically through something like DropBox or Google Drive. Requires sideloadonly.	Optional for Updater Service, Not used for Deployment	4.2 - 5.1
-Unsupported in Mod Manager 6+
-additionaldeploymentfolders	Unquoted Semicolon Separated List (String)	Folders specified here will be included in mod staging for deployments, and transitively for mods in the updater service. Note you can only specify top level folders with this descriptor, not files or subdirectories.	Optional for Updater Service, Optional for Deployment	5.1+
+#### [UPDATES] Supported Descriptors
+|Descriptor|Value|Purpose & Notes|Required|Supported Versions|
+|--- |--- |--- |--- |--- |
+|serverfolder|Unquoted String|Path to your server storage area. Typically this is 3rdparty/<username>/modname. This is only used when generating the manifest.|Required for Updater Service, Not used for Deployment|All|
+|blacklistedfiles|Unquoted Semicolon Separated List (String)|Relative file paths here from the mod's root directory will be deleted upon update. This is used to delete old files that may have fallen out of the scope of the mod folders. For example, I used to ship a .cmd file with SP Controller Support, which I blacklisted to ensure it was deleted on update so it would no longer be used.|Optional for Updater Service, Not used for Deployment|4.2+|
+|sideloadonly|Unquoted Semicolon Separated List (String)|Relative file paths in this list will be marked as sideload only. This can be used if you are shipping a very large update which is too large to be used on the updater service. When building the manifest, files marked as sideload only will be packaged into a file that then must be imported as a sideload package when dropped onto the Mod Manager interface. This is a very advanced feature only used in very rare circumstances. Requires sideloadurl.|Optional for Updater Service, Not used for Deployment|4.2 - 5.1Unsupported in Mod Manager 6+|
+|sideloadurl|Unquoted Semicolon Separated List (String)|URL to download the sideload package from. This is a static link, typically through something like DropBox or Google Drive. Requires sideloadonly.|Optional for Updater Service, Not used for Deployment|4.2 - 5.1Unsupported in Mod Manager 6+|
+|additionaldeploymentfolders|Unquoted Semicolon Separated List (String)|Folders specified here will be included in mod staging for deployments, and transitively for mods in the updater service. Note you can only specify top level folders with this descriptor, not files or subdirectories.|Optional for Updater Service, Optional for Deployment|5.1+|
+
 Official DLC Task Headers
 Mod Manager 2.0 and above added support for modding offical game DLC. The following headers are supported, with their supported descriptors in the table below. BASEGAME is technically not a DLC (vanilla game) but keeps the same format.
 
