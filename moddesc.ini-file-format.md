@@ -18,10 +18,10 @@ Some examples of questions that are easy for developers to answer but not for en
  - How do I backup my game?
  - Do I need to unpack my DLC?
 
-Archive distribution in the Mass Effect Trilogy scene is the standard , as long as you have decent instructions. For many users this is the absolute bare minimum that I would say is acceptable for the end user. I have seen countless reports of broken games due to users installing mods wrong because the mods have complicated and very difficult to follow directions.
+Archive distribution in the Mass Effect Trilogy scene is the standard (for non-texture mods), as long as you have decent instructions. This is the absolute bare minimum that I would say is acceptable for the end user. I have seen countless reports of broken games due to users installing mods wrong because the mods have complicated and very difficult to follow directions.
 
 
-EXE Installers I do not think are acceptable for use for the following reasons:
+**EXE installers I do not think are acceptable for use** for the following reasons:
  - They require administrative rights to use
  - You have almost no idea what they're doing. If I want to learn how a mod works, an installer is almost fully opaque
  - Smart screen on windows will say this file is not common and make it harder for end users to run
