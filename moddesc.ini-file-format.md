@@ -169,31 +169,35 @@ The UPDATES header is used when deploying your mod as well as information about 
 |additionaldeploymentfolders|Unquoted Semicolon Separated List (String)|Folders specified here will be included in mod staging for deployments, and transitively for mods in the updater service. Note you can only specify top level folders with this descriptor, not files or subdirectories.|Optional for Updater Service, Optional for Deployment|5.1+|
 
 Official DLC Task Headers
-Mod Manager 2.0 and above added support for modding offical game DLC. The following headers are supported, with their supported descriptors in the table below. BASEGAME is technically not a DLC (vanilla game) but keeps the same format.
+Mod Manager 2.0 (cmmver 2) and above added support for modding official game DLC. M3 added support for ME1 and ME2 modding, which has an additional set of headers that are supported. 
 
-Official DLC Headers
-Header name	DLC Folder	Supported Versions
-BASEGAME	BIOGame/CookedPCConsole	3.0+
-RESURGENCE	BIOGame/DLC/DLC_CON_MP1	2.0+
-REBELLION	BIOGame/DLC/DLC_CON_MP2	2.0+
-EARTH	BIOGame/DLC/DLC_CON_MP3	2.0+
-RETALIATION	BIOGame/DLC/DLC_CON_MP4	2.0+
-RECKONING	BIOGame/DLC/DLC_CON_MP5	2.0+
-PATCH1	BIOGame/DLC/DLC_UPD_Patch01	2.0+
-PATCH2	BIOGame/DLC/DLC_UPD_Patch02	2.0+
-FROM_ASHES	BIOGame/DLC/DLC_HEN_PR	2.0+
-EXTENDED_CUT	BIOGame/DLC/DLC_CON_END	2.0+
-LEVIATHAN	BIOGame/DLC/DLC_EXP_Pack001	2.0+
-OMEGA	BIOGame/DLC/DLC_EXP_Pack002	2.0+
-CITADEL	BIOGame/DLC/DLC_EXP_Pack003	2.0+
-CITADEL_BASE	BIOGame/DLC/DLC_EXP_Pack003_Base	2.0+
-APPEARANCE	BIOGame/DLC/DLC_CON_APP01	2.0+
-FIREFIGHT	BIOGame/DLC/DLC_CON_GUN01	2.0+
-GROUNDSIDE	BIOGame/DLC/DLC_CON_GUN02	2.0+
-GENESIS2	BIOGame/DLC/DLC_CON_DH1	2.0+
-COLLECTORS_EDITION	BIOGame/DLC/DLC_OnlinePassHidCE	2.0+
-TESTPATCH	BIOGame/Patches/PCConsole	3.0+
-BALANCE_CHANGES	See below notes	4.3+
+The following headers are supported, with their supported descriptors in the table below. BASEGAME is technically not a DLC (vanilla game) but keeps the same format. There are a few special task headers that will be explained further down in this document.
+
+#### Supported Headers for Mass Effect 3
+|Header name|DLC Folder|Supported Versions|
+|--- |--- |--- |
+|BASEGAME|BIOGame/CookedPCConsole|3.0+|
+|RESURGENCE|BIOGame/DLC/DLC_CON_MP1|2.0+|
+|REBELLION|BIOGame/DLC/DLC_CON_MP2|2.0+|
+|EARTH|BIOGame/DLC/DLC_CON_MP3|2.0+|
+|RETALIATION|BIOGame/DLC/DLC_CON_MP4|2.0+|
+|RECKONING|BIOGame/DLC/DLC_CON_MP5|2.0+|
+|PATCH1|BIOGame/DLC/DLC_UPD_Patch01|2.0+|
+|PATCH2|BIOGame/DLC/DLC_UPD_Patch02|2.0+|
+|FROM_ASHES|BIOGame/DLC/DLC_HEN_PR|2.0+|
+|EXTENDED_CUT|BIOGame/DLC/DLC_CON_END|2.0+|
+|LEVIATHAN|BIOGame/DLC/DLC_EXP_Pack001|2.0+|
+|OMEGA|BIOGame/DLC/DLC_EXP_Pack002|2.0+|
+|CITADEL|BIOGame/DLC/DLC_EXP_Pack003|2.0+|
+|CITADEL_BASE|BIOGame/DLC/DLC_EXP_Pack003_Base|2.0+|
+|APPEARANCE|BIOGame/DLC/DLC_CON_APP01|2.0+|
+|FIREFIGHT|BIOGame/DLC/DLC_CON_GUN01|2.0+|
+|GROUNDSIDE|BIOGame/DLC/DLC_CON_GUN02|2.0+|
+|GENESIS2|BIOGame/DLC/DLC_CON_DH1|2.0+|
+|COLLECTORS_EDITION|BIOGame/DLC/DLC_OnlinePassHidCE|2.0+|
+|TESTPATCH|BIOGame/Patches/PCConsole|3.0+|
+|BALANCE_CHANGES|See below notes|4.3+|
+
 BALANCE_CHANGES is special in that it is an additional job that supports all of normal features, but additional code is run when this task is processed to ensure the balance changes replacer ASI is installed. You should only ever use this header to target balance changes, such as follows:
 
 [BALANCE_CHANGES]
