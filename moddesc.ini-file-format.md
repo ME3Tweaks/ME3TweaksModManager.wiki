@@ -105,12 +105,12 @@ Valid values are listed below with the main highlights of that release:
 | 4.5            | ME3             | 2017         | Supports the altfiles descriptor in OFFICIAL headers. I do not recommend targeting this version as OP_SUBSTITUTE behaves differently due to backwards compatibility. |
 | 5.0            | ME3             | 2017         | Last 32-bit version. Supports the requireddlc descriptor to require specific DLC(s) to be installed before mod will install                                          |
 | 5.1            | ME3             | 2018         | Last ME3CMM version. Supports the additionaldeploymentfolders descriptor to allow inclusion of additional folders that are not specifically installed                |
-| 6.0            | ME1/ME2/ME3     | 2019         | First M3 version. In development. Supports customization of alternate auto/not-applicable text,                                                                      |
+| 6.0            | ME1/ME2/ME3     | 2019         | First M3 version. In development. Supports customization of alternate auto/not-applicable text, multi-dlc metacmm names, game directory structured automapping of source folders and more. Plans to have multi-alternates (multiple alt operations in a single alternate) and basegame-only file delta application (for things like sfxgame) are scheduled but not implemented yet.                                                                     |
 
 If a cmmver descriptor is not set, the default 1.0 value will be used.
 
-[ModInfo] Header
-The [ModInfo] Header is used for the description, version, and other information about the mod that the user will see in Mod Manager. It also houses the ME3Tweaks Updater Service information.
+## [ModInfo] Header
+The [ModInfo] Header is used for the description, version, and other information about the mod that the user will see in Mod Manager. It also houses the ME3Tweaks Updater Service information. 
 
 [ModInfo] Supported Descriptors
 Descriptor	Value	Purpose & Notes	Required	Supported Versions
