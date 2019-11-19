@@ -34,6 +34,7 @@ M3 mods are mods that are designed to be able to be manually installed by users 
 
 While you don't have to use it for your mod, all of the active developers in the scene encourage it's use because end users often don't know what they're doing.
 
+# moddesc.ini - the definition of an M3 mod
 #### How a mod is defined
 M3 mods are defined as folders in a mod user's mod library. In the library there are three folders: ME1, ME2, and ME3. Mods for each respective game go in each of these folders. Inside of these game folders are individual mod folders. In each mod folder, there is a **moddesc.ini file**, along with the modded files and folders that make up the mod. The moddesc.ini file describes the mod and what features of M3 the mod will use for both displaying the mod and its options to the user, as well as how the mod is installed.
 
