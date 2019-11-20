@@ -174,12 +174,12 @@ _There is one notable exception to this backwards compatibility - files that do 
 
 M3 will refuse to load mods higher than it's listed supported moddesc version. This is not really an issue you should worry about as I typically restrict developers from releasing mods with new moddesc features until the userbase has full access to a supported version of M3 through it's built-in updater.
 
-## Moddesc.ini's 4 main components
-Moddesc.ini's file format has 4 main components: 
+## The 4 main components of moddesc.ini
+moddesc.ini files have 4 main components: 
 
- - The [ModManager] header, which contains the targetting information, 
- - the [ModInfo] header, which contains display information and information about the mod, 
- - the [UPDATES] header which contains deployment and updater service information, 
+ - The [ModManager] header, which contains the targeting information
+ - The [ModInfo] header, which contains display information and information about the mod
+ - The [UPDATES] header which contains deployment and updater service information
  - The mod task headers such as [CUSTOMDLC] or [RETALIATION]
 
 ![Moddesc](https://i.imgur.com/xCMVcLn.png)
@@ -220,6 +220,7 @@ The [ModInfo] Header is used for the description, version, and other information
 |Descriptor|Value|Purpose & Notes|Required|Supported Versions|
 |--- |--- |--- |--- |--- |
 |modname|String|Mod name displayed in Mod Manager|Yes|All|
+|game|String|Game this mod is for. Valid values are ME1, ME2 and ME3|Required if using cmmver 6 or higher. If missing and cmmver is less than 6 the default value is ME3 |6.0+|
 |moddesc|Unquoted String|Mod description shown on Mod Manager. Newlines can be inserted by adding `<br>` where you want the newline.|Yes|All|
 |modver|Floating Point Number|Mod version, as shown in Mod Manager. This value is also used to detect updates. Required for mod deployment and use of the updater service.|No|All|
 |moddev|Unquoted String|Mod developer(s). Shown in the mod description panel.|No|All|
