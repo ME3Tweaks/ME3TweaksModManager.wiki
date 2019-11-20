@@ -49,6 +49,9 @@ Targetting different versions indicates which versions of M3 or Mass Effect 3 Mo
 
 As of November 10 2019, if you are making ME3 mods, I suggest not targeting higher than 5.1 as ME3Tweaks Mod Manager is still a work in progress. Once it reaches a stable build I will begin upgrading users to M3, after which you can start using M3 features in Moddesc 6.
 
+#### Mod restrictions
+M3 mods cannot include .exe, .dll, or .asi files. Mods will always fail validation if these files are found. Do not include them in your mod.
+
 #### ME3Tweaks ModMaker mods
 ME3Tweaks ModMaker mods are compiled against the the most recently supported version of moddesc that the compiling Mod Manager version supports, which is typically the base number (e.g. 4.4.1 compiles against moddesc 4.4). ModMaker mods are designed on ME3Tweaks Modmaker, so you won't need to worry about anything ModMaker related when building a moddesc.ini file.
 
