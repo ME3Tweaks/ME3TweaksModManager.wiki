@@ -82,10 +82,10 @@ destdirs = DLC_YOUR_NAME_HERE
 **modver** is be the version number of your mod.
 
 #### If targeting cmmver 6 or higher
-a version number if targeting moddesc 6 or higher (e.g. 1.0.1, 1.2.4.11, 1.2, but not 1). 
+The value should be a version number, such as _1.0.1_, _1.2.4.11_ or _1.2_, **but not 1**). A single value without a digit is not a version number. 
 
 #### If targeting cmmver 5.1 or lower
-Moddesc versions below 6 should be float point numbers, such as 1.2 or 1.33.
+The value should be a floating point number, such as 1.2 or 1.33. ME3CMM does not support Version numbers, only floating point numbers.
 
 The **modsite** value will be a clickable link in the description panel of the mod, so users can go directly to your mod's page (e.g. nexusmods page). If you don't know the NexusMods URL, you can find the base url of it once you start creating your mod page.
 
@@ -95,6 +95,8 @@ You should deploy your mod through M3 by going to the Mod Utils menu and doing D
 Manually 7z'ing your mod folder will still allow it to work in M3 but the larger your mod is, the longer it will take to display the import options to the user. This is because M3 appends the moddesc.ini files to the 7z archive without compression in a second pass. This ensures that M3 does not have to decompress anything to read the moddesc for your mod, and results in instantaneous display of the embedded mods to the end user.
 
 # Mod Manager Advanced Moddesc Format
+M3 supports many advanced features which are documented below. You don't need to use all of them, but putting a bit more work into your moddesc.ini might make for a better end user experience!
+
 ## Headers and Descriptors
 Mod Manager mods are defined by their moddesc.ini files which are located in the mod folder. The folder, mod files and this moddesc.ini file make a Mod Manager Mod. The moddesc.ini format has 2 key terms: **Headers** and **Descriptors**. 
 
