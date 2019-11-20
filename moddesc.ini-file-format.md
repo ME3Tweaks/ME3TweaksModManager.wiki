@@ -113,7 +113,7 @@ Headers are items encased in square brackets like [ModManager] or [CUSTOMDLC]. T
 ...
 ```
 
-####Descriptors
+#### Descriptors
 Underneath headers are descriptors, which describe items for most recent header above it. Descriptors are key/value pairs.
 ```
 key=value
