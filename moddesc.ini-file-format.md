@@ -297,7 +297,7 @@ Note that `newfiles` and `replacefiles` behavior differs if `gamedirectorystruct
 |addfilesreadonlytargets|Unquoted Semicolon Separated List (String)|File targets that should be set to read only on installation. This only works on files you are adding, not replacing. The paths should be relative to the base Mass Effect 3 folder and match items from addfilestargets exactly. The order does not matter. Making files read only makes it more difficult for users to modify them as programs will say they can't modify it, however it does not stop users from modifying them. This is useful to protect files that are used by the exec command.|No|4.3+, All games BASEGAME, Official DLC ME3 only|
 |jobdescription|Unquoted String|Description of the job, and why it is necessary. This text is shown if the DLC this job applies to is not installed. An example of this being used is with Interface Scaling Mod modifying the Retaliation MP DLC - the DLC may not be installed, but if the user does not play MP, it is not relevant. You should include a string saying is okay to skip this task if this DLC is not installed.|No|All|
 
-#### Descriptors removed in ModDesc 6
+#### Descriptors not supported by M3 that were supported in ME3CMM
  - **removefiletargets** - This descriptor was not used by any mods and could be dangerous if used incorrectly. There are no known mods that used this descriptor.
 
 ## [CUSTOMDLC] Header
