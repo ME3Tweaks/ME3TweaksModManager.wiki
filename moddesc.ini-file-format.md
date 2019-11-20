@@ -103,11 +103,26 @@ There are several data types you will need to know about for moddesc.ini files.
 ### Headers and Descriptors
 Mod Manager mods are defined by their moddesc.ini files which are located in the mod folder. The folder, mod files and this moddesc.ini file make a Mod Manager mod. The moddesc.ini format has 2 key terms: **Headers** and **Descriptors**. 
 
-Headers are items in brackets like [ModManager] or [CUSTOMDLC]. 
+#### Headers
+Headers are items encased in square brackets like [ModManager] or [CUSTOMDLC]. They do not contain spaces.
+```
+[ModInfo]
+...
 
-Under these headers are descriptors, which describe items for the header above it, such as sourcedirs and serverfolder. Descriptors will apply to the most recently listed header in the file. Both of these items are case sensitive. 
+[CUSTOMDLC]
+...
+```
 
-Descriptor spacing does not matter. The values before the = and after it are trimmed of outer whitespace. The following all parse to equivalent items:
+####Descriptors
+Underneath headers are descriptors, which describe items for most recent header above it. Descriptors are key/value pairs.
+```
+key=value
+sourcedirs=DLC_MOD_UIScaling
+``` 
+
+Headers and descriptor keys are case sensitive.
+
+Descriptor spacing does not matter. The values before the `=` and after it are trimmed of outer whitespace. The following all parse to equivalent items:
 ```
 descriptor = value
 descriptor=value
@@ -115,8 +130,8 @@ descriptor   =    value
 ```
 
 In M3, the parser for a moddesc.ini file is more strict than it was for ME3CMM. A few examples of things that will cause a mod to fail parsing include:
- - A line without a = on it that is not a ;comment, that is not a header, or is not blank. 
- - Non-matching ( and ) in a list descriptor.  A ) must always be opened by a ( unless in a quoted string. An unclosed ( or an unexpected ) that has no matching opening ( will cause the parser to mark the mod as invalid.
+ - A line without a `=` on it that is not a `;comment`, that is not a header, or is not blank. 
+ - Non-matching `(` and `)` in a list descriptor.  A `)` must always be opened by a `(` unless in a quoted string. An unclosed `(` or an unexpected `)` that has no matching opening `(` will cause the parser to mark the mod as invalid.
  - Duplicate descriptor keys. The M3 moddesc.ini parser is set to not allow duplicate descriptor keys and will throw an error if you try to use one.
 
 ### Structs
