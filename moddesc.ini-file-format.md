@@ -98,7 +98,7 @@ Manually 7z'ing your mod folder will still allow it to work in M3 but the larger
 M3 supports many advanced features which are documented below. You don't need to use all of them, but putting a bit more work into your moddesc.ini might make for a better end user experience!
 
 ## Headers and Descriptors
-Mod Manager mods are defined by their moddesc.ini files which are located in the mod folder. The folder, mod files and this moddesc.ini file make a Mod Manager Mod. The moddesc.ini format has 2 key terms: **Headers** and **Descriptors**. 
+Mod Manager mods are defined by their moddesc.ini files which are located in the mod folder. The folder, mod files and this moddesc.ini file make a Mod Manager mod. The moddesc.ini format has 2 key terms: **Headers** and **Descriptors**. 
 
 Headers are items in brackets like [ModManager] or [CUSTOMDLC]. 
 
@@ -118,6 +118,9 @@ In M3, the parser for a moddesc.ini file is more strict than it was for ME3CMM. 
 
 ## Structs
 Some descriptors use structs, which are modeled after how BioWare's Coalesced.ini and decompiled Coalesced.bin files are. A struct is a list of keys mapped to values. The keys are always unquoted and will never contain spaces. The values may be quoted or unquoted. M3 supports both - ME3CMM has a relatively weak implementation of a struct parser and may or may not work in some instances.
+
+```
+structexample=(Key1=Value1,Key2="Value 2")
 
 Any value that contains a space MUST be quoted. All key/value pairs must be separated by a comma. Text inside of "quotes" will not trigger the special characters , ) or (. You can escape the quote symbol by putting a backslash in front of it: \\".
 
