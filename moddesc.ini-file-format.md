@@ -1,3 +1,5 @@
+THIS DOCUMENT IS A WORK IN PROGRESS
+
 **You may find this document easier to read if you remove the sidebar on GitHub. Right click this text and select Inspect. Collapse the div tree item and look one beneath it - it should be id of wiki-rightbar. Delete this element.**
 ![Get rid of sidebar](https://i.imgur.com/O6vmcoW.png)
 
