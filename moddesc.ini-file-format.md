@@ -104,7 +104,7 @@ There are several data types you will need to know about for moddesc.ini files.
 Mod Manager mods are defined by their moddesc.ini files which are located in the mod folder. The folder, mod files and this moddesc.ini file make a Mod Manager mod. The moddesc.ini format has 2 key terms: **Headers** and **Descriptors**. 
 
 #### Headers
-Headers are items encased in square brackets like [ModManager] or [CUSTOMDLC]. They do not contain spaces.
+Headers are items encased in square brackets like [ModManager] or [CUSTOMDLC]. They do not contain spaces. Headers are case sensitive.
 ```
 [ModInfo]
 ...
@@ -114,13 +114,11 @@ Headers are items encased in square brackets like [ModManager] or [CUSTOMDLC]. T
 ```
 
 #### Descriptors
-Underneath headers are descriptors, which describe items for most recent header above it. Descriptors are key/value pairs.
+Underneath headers are descriptors, which describe items for most recent header above it. Descriptors are key/value pairs. Descriptor keys are case sensitive.
 ```
 key=value
 sourcedirs=DLC_MOD_UIScaling
 ``` 
-
-Headers and descriptor keys are case sensitive.
 
 Descriptor spacing does not matter. The values before the `=` and after it are trimmed of outer whitespace. The following all parse to equivalent items:
 ```
@@ -129,10 +127,6 @@ descriptor=value
 descriptor   =    value
 ```
 
-In M3, the parser for a moddesc.ini file is more strict than it was for ME3CMM. A few examples of things that will cause a mod to fail parsing include:
- - A line without a `=` on it that is not a `;comment`, that is not a header, or is not blank. 
- - Non-matching `(` and `)` in a list descriptor.  A `)` must always be opened by a `(` unless in a quoted string. An unclosed `(` or an unexpected `)` that has no matching opening `(` will cause the parser to mark the mod as invalid.
- - Duplicate descriptor keys. The M3 moddesc.ini parser is set to not allow duplicate descriptor keys and will throw an error if you try to use one.
 
 ### Structs
 Some descriptors use structs, which are modeled after how BioWare's Coalesced.ini and decompiled Coalesced.bin files are. A struct is a list of keys mapped to values. The keys are always unquoted and will never contain spaces. The values may be quoted or unquoted. M3 supports both - ME3CMM has a relatively weak implementation of a struct parser and may or may not work in some instances.
@@ -165,6 +159,13 @@ Note that these are separators, not end delimiters. You should only have them be
 ### Comments
 Comments are lines that being with `;`. They are essentially ignored.
 
+### moddesc.ini parser strictness
+In M3, the parser for a moddesc.ini file is more strict than it was for ME3CMM. A few examples of things that will cause a mod to fail parsing include:
+ - A line without a `=` on it that is not a `;comment`, that is not a header, or is not blank. 
+ - Non-matching `(` and `)` in a list descriptor.  A `)` must always be opened by a `(` unless in a quoted string. An unclosed `(` or an unexpected `)` that has no matching opening `(` will cause the parser to mark the mod as invalid.
+ - Duplicate descriptor keys. The M3 moddesc.ini parser is set to not allow duplicate descriptor keys and will throw an error if you try to use one.
+
+ME3CMM sometimes allowed these mods to still load as the code to parse various items was not as robust as it is in M3. If you want your mod to work in both ME3CMM and M3, test to ensure it loads in both and not just one or the other.
 
 ## Version Targeting
 ME3Tweaks Mod Manager is fully backwards compatible with mods targeting older versions of moddesc, but upgrading a mod's moddesc version without upgrading the contents of the file may not work properly as different moddesc versions are parsed differently. 
