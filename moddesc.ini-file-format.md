@@ -298,10 +298,10 @@ Note that `newfiles` and `replacefiles` behavior differs if `gamedirectorystruct
 |jobdescription|Unquoted String|Description of the job, and why it is necessary. This text is shown if the DLC this job applies to is not installed. An example of this being used is with Interface Scaling Mod modifying the Retaliation MP DLC - the DLC may not be installed, but if the user does not play MP, it is not relevant. You should include a string saying is okay to skip this task if this DLC is not installed.|No|All|
 
 #### Descriptors not supported by M3 that were supported in ME3CMM
- - **removefiletargets** - This descriptor was not used by any mods and could be dangerous if used incorrectly. There are no known mods that used this descriptor.
+ - **removefiletargets** - This descriptor could be dangerous if used incorrectly. There are no known mods that used this descriptor.
 
 ## [CUSTOMDLC] Header
-The [CUSTOMDLC] header is likely the most important header for mod developers. It allows Mod Manager to add a Custom DLC folder to the game, such as DLC_MOD_EGM. This header has some advanced optional descriptors that allow you to add compatibility shims and packs automatically when the mod loads in Mod Manager. This header is supported starting with Moddesc 3.1.
+The [CUSTOMDLC] header is likely the most important header for mod developers. It allows Mod Manager to add a Custom DLC folder to the game, such as DLC_MOD_EGM. This header has some advanced optional descriptors that allow you to add compatibility shims and packs automatically when the mod loads in Mod Manager. This header is supported starting with moddesc 3.1.
 
 The following descriptors are supported by this header. They are explained in more detail below the table.
 
@@ -314,6 +314,7 @@ The following descriptors are supported by this header. They are explained in mo
 |altdlc|Unquoted Comma Separated List (AltDLC)|List of AltDLC structs that define an alternative set of Custom DLC to install (or not install). You can make these alternate dlcs automatically part of the mod (such as adding a DLC if another DLC is not present) or have them be manually chosen by the user, like adding more squadmates to a mod. You can also add files to an existing Custom DLC that you are going to install if you want to have a modular style CustomDLC that is customized for every user. See the AltDLC struct information below.|No|4.4+|
 |outdatedcustomdlc|Unquoted Semicolon Separated List (String)|List of foldernames that should not be present in the game's DLC folder after installation. You can use this descriptor to have Mod Manager delete old versions of the mod (if you renamed it), remove outdated compatibility packs, and remove known incompatible mods. The user is prompted to delete the folders if any exist.|No|4.4+|
 |requireddlc|Unquoted Semicolon Separated List (String)|List of DLC foldernames that are required to be installed before this mod can be installed. For example, if your mod depends on Extended Cut, you would put DLC_CON_END. You can also require multiple DLC to be installed.|No|5.0+|
+|incompatiblecustomdlc|Unquoted Semicolon Separated List (String)|List of DLC foldernames that are known to be fully incompatible with your mod - e.g. installing both mods would break the game for the user. If any item in this DLC list is found, the mod will refuse to install.|No|6.0+|
 
 ## Alternates - conditional file installation both manual and automatic
 Alternates are a feature of M3 that allow you to change what is installed based on current game state, and manually so user can choose a supported configuration of your mod. It is a complex but powerful system, and many users enjoy these features given feedback I have received.
