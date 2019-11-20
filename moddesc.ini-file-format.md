@@ -221,14 +221,14 @@ The [ModInfo] Header is used for the description, version, and other information
 |--- |--- |--- |--- |--- |
 |modname|String|Mod name displayed in Mod Manager|Yes|All|
 |game|String|Game this mod is for. Valid values are ME1, ME2 and ME3. If cmmver is less than 6 and this descriptor is not set, a default value of ME3 is assumed. You should simply always set this value. |Yes if cmmver >= 6.0, Optional if cmmver < 6|6.0+|
-|moddesc|Unquoted String|Mod description shown on Mod Manager. Newlines can be inserted by adding `<br>` where you want the newline.|Yes|All|
+|moddesc|String|Mod description shown on Mod Manager. Newlines can be inserted by adding `<br>` where you want the newline.|Yes|All|
 |modver|Floating Point Number|Mod version, as shown in Mod Manager. This value is also used to detect updates. Required for mod deployment and use of the updater service.|No|All|
-|moddev|Unquoted String|Mod developer(s). Shown in the mod description panel.|No|All|
-|modcoal|Integer Number|Any value other than zero indicates that there is a coalesced swap job for Mod Manager 2.0 mods. A file named Coalesced.bin must be in the same folder as moddesc.ini. This variable only works with moddesc targeting version 2.0. Moddesc 1.0 only does coalesced swap, and Moddesc 3.0 and above is done by adding a [BASEGAME] header with a replacement of /BIOGame/CookedPCConsole/Coalesced.bin.|No|2.0 only|
-|modmp|Unquoted String|Text to show if the mod affects MP. This descriptor has been deprecated and may stop being parsed by Mod Manager in the future.|No|1.0 - 5.1|
-|modsite|Unquoted String (URL)|If present, a clickable link anchored at the bottom of the mod description panel will go to this URL. You should put the page that users can go to for support as this is the main reason they will go there.|No|All|
-|modid|Integer Number|ModMaker Mod ID. Should not be manually added to any mods. Value is shown in the mod description panel and used for checking for updates.|No|All|
-|updatecode|Integer Number|ME3Tweaks Updater Service update code. This is used to get the manifest from ME3Tweaks for classic mods. If you don't have an update code assigned from ME3Tweaks, don't use this descriptor.|No|All|
+|moddev|String|Mod developer(s). Shown in the mod description panel.|No|All|
+|modcoal|Integer|Any value other than zero indicates that there is a coalesced swap job for Mod Manager 2.0 mods. A file named Coalesced.bin must be in the same folder as moddesc.ini. This variable only works with moddesc targeting version 2.0. Moddesc 1.0 only does coalesced swap, and Moddesc 3.0 and above is done by adding a [BASEGAME] header with a replacement of /BIOGame/CookedPCConsole/Coalesced.bin.|No|2.0 only|
+|modmp|String|Text to show if the mod affects MP. This descriptor has been deprecated and may stop being parsed by Mod Manager in the future.|No|1.0 - 5.1|
+|modsite|String (URL)|If present, a clickable link anchored at the bottom of the mod description panel will go to this URL. You should put the page that users can go to for support as this is the main reason they will go there. Using a proper nexusmods URL will also enable your mod to check for updates if your mod is whitelisted for update checks.|No|All|
+|modid|Integer|ModMaker Mod ID. Should not be manually added to any mods. Value is shown in the mod description panel and used for checking for updates.|No|All|
+|updatecode|Integer|ME3Tweaks Updater Service update code. This is used to get the manifest from ME3Tweaks for classic mods. If you don't have an update code assigned from ME3Tweaks, don't use this descriptor.|No|All|
 
 
 ### [UPDATES] Header
