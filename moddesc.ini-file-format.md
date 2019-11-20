@@ -81,10 +81,10 @@ destdirs = DLC_YOUR_NAME_HERE
 ```
 **modver** is be the version number of your mod.
 
-**If targeting cmmver 6 or higher**
+#### If targeting cmmver 6 or higher
 a version number if targeting moddesc 6 or higher (e.g. 1.0.1, 1.2.4.11, 1.2, but not 1). 
 
-**If targeting cmmver 5.1 or lower**
+#### If targeting cmmver 5.1 or lower
 Moddesc versions below 6 should be float point numbers, such as 1.2 or 1.33.
 
 The **modsite** value will be a clickable link in the description panel of the mod, so users can go directly to your mod's page (e.g. nexusmods page). If you don't know the NexusMods URL, you can find the base url of it once you start creating your mod page.
