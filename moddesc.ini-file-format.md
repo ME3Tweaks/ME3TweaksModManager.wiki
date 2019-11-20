@@ -97,7 +97,10 @@ Manually 7z'ing your mod folder will still allow it to work in M3 but the larger
 # Mod Manager Advanced Moddesc Format
 M3 supports many advanced features which are documented below. You don't need to use all of them, but putting a bit more work into your moddesc.ini might make for a better end user experience!
 
-## Headers and Descriptors
+## Data types in moddesc.ini
+There are several data types you will need to know about for moddesc.ini files.
+
+### Headers and Descriptors
 Mod Manager mods are defined by their moddesc.ini files which are located in the mod folder. The folder, mod files and this moddesc.ini file make a Mod Manager mod. The moddesc.ini format has 2 key terms: **Headers** and **Descriptors**. 
 
 Headers are items in brackets like [ModManager] or [CUSTOMDLC]. 
@@ -116,16 +119,16 @@ In M3, the parser for a moddesc.ini file is more strict than it was for ME3CMM. 
  - Non-matching ( and ) in a list descriptor.  A ) must always be opened by a ( unless in a quoted string. An unclosed ( or an unexpected ) that has no matching opening ( will cause the parser to mark the mod as invalid.
  - Duplicate descriptor keys. The M3 moddesc.ini parser is set to not allow duplicate descriptor keys and will throw an error if you try to use one.
 
-## Structs
+### Structs
 Some descriptors use structs, which are modeled after how BioWare's Coalesced.ini and decompiled Coalesced.bin files are. A struct is a list of keys mapped to values. The keys are always unquoted and will never contain spaces. The values may be quoted or unquoted. M3 supports both - ME3CMM has a relatively weak implementation of a struct parser and may or may not work in some instances.
 
 ```
 structexample=(Key1=Value1,Key2="Value 2")
 ```
 
-Any value that contains a space MUST be quoted. All key/value pairs must be separated by a comma. Text inside of "quotes" will not trigger the special characters , ) or (. You can escape the quote symbol by putting a backslash in front of it: \\".
+Any value that contains a space MUST be quoted. All key/value pairs must be separated by a comma. Text inside of "quotes" will not trigger the special characters , ) or (. You cannot include the " symbol in your strings as this is a reserved character for parsing. If you want to simulator "quoting" something, use 'single quotes'.
 
-## Struct lists
+### Struct lists
 Some descriptors use a list of structs. Lists are formed by an opening and closing parenthesis, with each struct separated by a comma. **This is an additional set of parenthesis! Structs have their own enclosing parenthesis.** However, a one item struct list does not have to be surrounded by an additional set of parenthesis. You can choose to leave them on or off for one item lists.
 
 Some examples:
@@ -135,6 +138,18 @@ twoitemlist=((X=1, Y=1),(X=2,X=3))
 oneitemlist=((text="hello there", speaker=obiwan))
 anotheroneitemlist=(text="GENERAL KENOBI!", speaker=GeneralGreivous)
 ```
+
+### String lists
+Some descriptors take a list of strings. These are values separated by a `;`. 
+```
+outdatedcustomdlc=DLC_MOD_OldMod1;DLC_MOD_OldMod2;DLC_MOD_OldMod3
+```
+
+Note that these are separators, not end delimiters. You should only have them between elements.
+
+### Comments
+Comments are lines that being with `;`. They are essentially ignored.
+
 
 ## Version Targeting
 ME3Tweaks Mod Manager is fully backwards compatible with mods targeting older versions of moddesc, but upgrading a mod's moddesc version without upgrading the contents of the file may not work properly as different moddesc versions are parsed differently. 
