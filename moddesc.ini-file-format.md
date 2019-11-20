@@ -121,6 +121,7 @@ Some descriptors use structs, which are modeled after how BioWare's Coalesced.in
 
 ```
 structexample=(Key1=Value1,Key2="Value 2")
+```
 
 Any value that contains a space MUST be quoted. All key/value pairs must be separated by a comma. Text inside of "quotes" will not trigger the special characters , ) or (. You can escape the quote symbol by putting a backslash in front of it: \\".
 
