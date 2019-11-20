@@ -314,7 +314,7 @@ The following descriptors are supported by this header. They are explained in mo
 |altdlc|Unquoted Comma Separated List (AltDLC)|List of AltDLC structs that define an alternative set of Custom DLC to install (or not install). You can make these alternate dlcs automatically part of the mod (such as adding a DLC if another DLC is not present) or have them be manually chosen by the user, like adding more squadmates to a mod. You can also add files to an existing Custom DLC that you are going to install if you want to have a modular style CustomDLC that is customized for every user. See the AltDLC struct information below.|No|4.4+|
 |outdatedcustomdlc|Unquoted Semicolon Separated List (String)|List of foldernames that should not be present in the game's DLC folder after installation. You can use this descriptor to have Mod Manager delete old versions of the mod (if you renamed it), remove outdated compatibility packs, and remove known incompatible mods. The user is prompted to delete the folders if any exist.|No|4.4+|
 |requireddlc|Unquoted Semicolon Separated List (String)|List of DLC foldernames that are required to be installed before this mod can be installed. For example, if your mod depends on Extended Cut, you would put DLC_CON_END. You can also require multiple DLC to be installed.|No|5.0+|
-|incompatiblecustomdlc|Unquoted Semicolon Separated List (String)|List of DLC foldernames that are known to be fully incompatible with your mod - e.g. installing both mods would break the game for the user. If any item in this DLC list is found, the mod will refuse to install.|No|6.0+|
+|incompatiblecustomdlc|Unquoted Semicolon Separated List (String)|List of DLC foldernames that are known to be fully incompatible with your mod - e.g. installing both mods would break the game for the user. If any item in this DLC list is found, the mod will refuse to install. Putting the name of any official DLC will cause your mod to fail validation.|No|6.0+|
 
 ## Alternates - conditional file installation both manual and automatic
 Alternates are a feature of M3 that allow you to change what is installed based on current game state, and manually so user can choose a supported configuration of your mod. It is a complex but powerful system, and many users enjoy these features given feedback I have received.
@@ -330,7 +330,9 @@ destdirs = DLC_CON_XBX
 altfiles=((Condition=COND_DLC_PRESENT, ConditionalDLC=GENESIS2, ModOperation=OP_SUBSTITUTE, ModFile=DLC_CON_XBX/CookedPCConsole/BioP_Char.pcc, AltFile=GENESIS2/BioP_Char.pcc, Description="Enables Genesis 2 DLC to work in character creation"))
 ```
 
-The altfiles descriptor takes a list of structs in parenthesis. The entire list is also encapsulated in parenthesis, as shown in the above example by the first and last parenthesis encapsulating a single object that is also in parenthesis. This object is a list of comma separated values in the format of Variable=Value. Value is sometimes in quotes (for some strings) and other times not (if the string cannot have spaces). The table below shows what variables are accepted in this struct and how they work. All operations are transparently applied at mod loading time unless they use COND_MANUAL.
+The altfiles descriptor value is a struct list (see above). The table below shows what variables are accepted in this struct and how they work. All applicable operations are automatically applied once the user presses install unless they use condition of COND_MANUAL. The presense of any condition will show a dialog to the user before installation so they know this mod autoconfigures.
+
+![Autoconfig Dialog](https://i.imgur.com/yGEOgaj.png)
 
 #### altfiles struct variables
 |Variable Name|Value|Purpose & Notes|Required|
