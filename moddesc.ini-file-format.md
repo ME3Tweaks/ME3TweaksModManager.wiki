@@ -285,6 +285,7 @@ The above headers support the following descriptors:
 
 ### Official DLC Descriptors
 Note that `newfiles` and `replacefiles` behavior differs if `gamedirectorystructure` is set to true. See info after this table for more information.
+
 |Descriptor|Value|Purpose & Notes|Required|Supported Versions|
 |--- |--- |--- |--- |--- |
 |moddir|Unquoted String|Directory that houses the new files that will be installed into the game. This is relative to the mod folder. For example, a value of MP1 would mean that files in the MP1 folder belong to this mod task.|if adding or replacing files|2.0+|
