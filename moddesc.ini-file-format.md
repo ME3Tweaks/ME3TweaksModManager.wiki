@@ -220,7 +220,7 @@ The [ModInfo] Header is used for the description, version, and other information
 |Descriptor|Value|Purpose & Notes|Required|Supported Versions|
 |--- |--- |--- |--- |--- |
 |modname|String|Mod name displayed in Mod Manager|Yes|All|
-|game|String|Game this mod is for. Valid values are ME1, ME2 and ME3|Required if using cmmver 6 or higher. If missing and cmmver is less than 6 the default value is ME3 |6.0+|
+|game|String|Game this mod is for. Valid values are ME1, ME2 and ME3. If cmmver is less than 6 and this descriptor is not set, a default value of ME3 is assumed. You should simply always set this value. |Yes if cmmver >= 6.0, Optional if cmmver < 6|6.0+|
 |moddesc|Unquoted String|Mod description shown on Mod Manager. Newlines can be inserted by adding `<br>` where you want the newline.|Yes|All|
 |modver|Floating Point Number|Mod version, as shown in Mod Manager. This value is also used to detect updates. Required for mod deployment and use of the updater service.|No|All|
 |moddev|Unquoted String|Mod developer(s). Shown in the mod description panel.|No|All|
