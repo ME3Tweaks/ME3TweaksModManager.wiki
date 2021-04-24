@@ -1,1 +1,1 @@
-Welcome to the ME3TweaksModManager wiki!
+You can find documentation for ME3Tweaks Mod Manager's moddesc.ini format in the documentation folder of the repository.
